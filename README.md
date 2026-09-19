@@ -1,3 +1,5 @@
+
+
 # codex-hud
 
 [![GitHub stars](https://img.shields.io/github/stars/haenara-shin/codex-hud?style=social)](https://github.com/haenara-shin/codex-hud/stargazers)
@@ -98,7 +100,7 @@ After installing the plugin, run:
 ```
 
 This command is idempotent and only touches the statusline integration:
-- Creates the symlink at `~/.claude/codex-hud-statusline.sh`
+- Creates the launcher script at `~/.claude/codex-hud-statusline.sh`
 - Updates `~/.claude/settings.json` so the Codex rate limits appear below claude-hud's statusline (sets `statusLine.refreshInterval` to 60s to keep reset countdowns fresh while idle)
 
 Restart Claude Code or run `/reload-plugins` to see the Codex statusline.
