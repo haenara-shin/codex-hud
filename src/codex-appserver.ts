@@ -175,7 +175,7 @@ function findCodexBin(): string | null {
   ];
   for (const c of candidates) {
     try {
-      const r = spawnSync(c, ["--version"], { timeout: 4000, stdio: "ignore" });
+      const r = spawnSync(c, ["--version"], { timeout: 4000, windowsHide: true, stdio: "ignore" });
       if (r.status === 0) return c;
     } catch {
       // next
@@ -211,7 +211,7 @@ export function fetchRateLimitStdout(): Promise<string | null> {
 
     let child: ReturnType<typeof spawn>;
     try {
-      child = spawn(bin, ["app-server"], { stdio: ["pipe", "pipe", "ignore"] });
+      child = spawn(bin, ["app-server"], { windowsHide: true, stdio: ["pipe", "pipe", "ignore"] });
     } catch {
       return resolve(null);
     }
@@ -245,6 +245,7 @@ function triggerBackgroundRefresh(): void {
     const entry = join(self, "..", "index.js");
     const child = spawn(process.execPath, [entry, "refresh-ratelimits"], {
       detached: true,
+      windowsHide: true,
       stdio: "ignore",
     });
     child.unref();
